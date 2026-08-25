@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#244d3b"><title>靈命與生活模式自我診斷</title>
+
+
+
+<style id="v3-theme">
+:root{
+ --g:#234c3a;--g-dark:#18392b;--g-soft:#eaf2ed;--cream:#f7f4ec;
+ --ink:#26332c;--muted:#6f7a73;--line:#dfe5df;--gold:#b78a45;
+ --white:#fff;--shadow:0 10px 30px rgba(28,55,42,.08);
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--cream);color:var(--ink);
+ font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC",
+ "Microsoft JhengHei",sans-serif;line-height:1.75;
+}
+header{
+ position:sticky;top:0;z-index:20;padding:13px 18px;
+ background:rgba(35,76,58,.96);color:#fff;
+ box-shadow:0 2px 14px rgba(0,0,0,.08);backdrop-filter:blur(10px);
+}
+.header-inner{max-width:720px;margin:auto;display:flex;align-items:center;gap:11px}
+.brand-mark{width:36px;height:36px;border-radius:12px;background:#fff2;display:grid;place-items:center;font-size:20px}
+header h1{font-size:17px;line-height:1.25;margin:0;font-weight:750}
+header small{display:block;font-size:11px;opacity:.76;margin-top:1px}
+main{max-width:720px;margin:auto;padding:18px 13px calc(100px + env(safe-area-inset-bottom))}
+.card{
+ background:var(--white);border-radius:22px;padding:22px 19px;margin:13px 0;
+ box-shadow:var(--shadow);border:1px solid rgba(36,76,58,.04)
+}
+.hero{
+ position:relative;overflow:hidden;padding:29px 22px;
+ background:linear-gradient(145deg,var(--g-dark),var(--g));
+ color:#fff;min-height:330px;display:flex;flex-direction:column;justify-content:flex-end
+}
+.hero:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-80px;top:-90px;background:#fff10}
+.hero:after{content:"";position:absolute;width:130px;height:130px;border-radius:50%;left:-65px;bottom:-70px;background:#d8b57418}
+.hero>*{position:relative;z-index:1}
+.kicker{font-size:12px;letter-spacing:.12em;opacity:.78;margin-bottom:8px}
+.hero h2{color:#fff;font-size:28px;line-height:1.35;margin:0 0 10px}
+.hero p{margin:0;color:#eef5f0;font-size:14px}
+.verse{margin-top:17px;padding:12px 13px;border-left:2px solid #d8b574;background:#ffffff0d;border-radius:0 10px 10px 0;font-size:13px;color:#f6f4ec}
+.intro{color:var(--muted);font-size:13px}
+.notice{background:var(--g-soft);border:1px solid #d5e4d9;border-left:4px solid var(--g);padding:13px;border-radius:12px;font-size:13px}
+h2{color:var(--g);font-size:20px;line-height:1.45}
+h3{font-size:17px}
+.primary,.secondary,.danger{
+ border:0;border-radius:14px;padding:14px 17px;font:inherit;font-weight:750;cursor:pointer;
+ transition:transform .15s ease,box-shadow .15s ease,opacity .15s ease;
+}
+.primary{background:var(--g);color:#fff;box-shadow:0 6px 16px rgba(35,76,58,.18)}
+.primary:active,.secondary:active{transform:translateY(1px)}
+.secondary{background:#edf1ed;color:var(--g)}
+.danger{background:#fff0ef;color:#a34a44}
+.feature-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.feature{background:#f7f9f7;border-radius:13px;padding:10px 8px;text-align:center;font-size:12px;color:var(--muted)}
+.feature b{display:block;color:var(--g);font-size:18px;margin-bottom:2px}
+.install-card{background:linear-gradient(135deg,#234c3a,#3e7058);color:#fff;border:0}
+.install-card h3{color:#fff;margin-top:0}.install-card p{font-size:13px;opacity:.92}
+.install-btn{background:#fff!important;color:var(--g)!important;width:100%;margin-top:8px}
+.install-note{font-size:12px!important;opacity:.78!important;margin-bottom:0}
+.progress-wrap{padding:1px 0 4px}
+.progress-meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;margin-bottom:7px}
+.progress-track{height:8px;background:#e3e8e3;border-radius:99px;overflow:hidden}
+.progress-track b{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#d2ae70);border-radius:99px;transition:width .3s ease}
+.section-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:99px;background:var(--g-soft);color:var(--g);font-size:12px;font-weight:750}
+.section-title{font-size:18px;font-weight:800;color:var(--g);margin:9px 0 2px}
+.section-intro{font-size:13px;color:var(--muted);margin:0 0 17px}
+.qnum{font-size:12px;color:var(--gold);font-weight:800;letter-spacing:.04em}
+.q{font-size:18px;line-height:1.6;font-weight:750;margin:6px 0 18px}
+.scale{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.choice{
+ display:block;border:1px solid var(--line);border-radius:13px;padding:11px 8px;
+ text-align:center;background:#fff;cursor:pointer;transition:.15s;
+}
+.choice:has(input:checked){background:var(--g-soft);border-color:#8fb39c;color:var(--g);box-shadow:0 0 0 2px #dbe9df}
+.options{display:grid;gap:8px}.options .choice{text-align:left}
+.choice input{accent-color:var(--g);margin-right:8px}
+.choice small{font-size:10px;color:var(--muted)}
+textarea,.text{
+ width:100%;border:1px solid var(--line);border-radius:14px;padding:13px;
+ font:inherit;background:#fff;color:var(--ink);outline:none
+}
+textarea{min-height:170px;resize:vertical}
+textarea:focus,.text:focus{border-color:#8fb39c;box-shadow:0 0 0 3px #e5efe8}
+.actions{
+ display:flex;gap:9px;position:sticky;bottom:0;padding:12px 0;
+ background:linear-gradient(transparent,var(--cream) 26%);z-index:10
+}
+.actions button:first-child{min-width:88px}.actions .primary{flex:1}
+.done-hero{text-align:center;padding:28px 18px;background:linear-gradient(150deg,#edf4ee,#fff)}
+.done-icon{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;background:var(--g-soft);color:var(--g);font-size:29px;margin:0 auto 13px}
+.done-hero h2{margin:0 0 7px}
+.score-label{font-size:12px;color:var(--muted)}
+.score{font-size:48px;font-weight:850;color:var(--g);line-height:1.1;margin:3px 0 8px}
+.score-note{font-size:12px;color:var(--muted)}
+.summary-item{border-top:1px solid #edf0ed;padding:13px 0;font-size:13px}
+.summary-item b{display:block;font-size:14px;margin-bottom:4px;color:var(--g)}
+.history{border-top:1px solid var(--line);padding:13px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.empty{text-align:center;color:var(--muted);padding:22px 5px}
+.hidden{display:none!important}.center{text-align:center}
+@media(max-width:480px){
+ main{padding-left:10px;padding-right:10px}.hero{min-height:345px;padding:25px 19px}
+ .hero h2{font-size:25px}.card{padding:19px 16px;border-radius:19px}.q{font-size:17px}
+ .scale{gap:5px}.choice{padding:10px 5px}
+}
+</style>
+</head>
+<body>
+<header><div class="header-inner">
+      <div class="brand-mark">🌿</div>
+      <div><h1>靈命與生活模式</h1><small>個人自我診斷 · 安靜 · 誠實 · 盼望</small></div>
+    </div></header>
+<main>
+
+<div id="installCard" class="card install-card hidden">
+  <h3>📱 安裝到手機主畫面</h3>
+  <p>安裝後可以像一般 App 一樣從 iPhone / Android 主畫面開啟，而且問卷仍然只儲存在本機。</p>
+  <button id="installBtn" class="primary install-btn">加入主畫面</button>
+  <p id="installNote" class="install-note"></p>
+</div>
+<section id="home" class="card hero">
+      <div class="kicker">PERSONAL SPIRITUAL CHECK-IN</div>
+      <h2>回到神面前，<br>看看此刻的自己。</h2>
+      <p>這不是一份評分表，而是一段安靜、誠實的自我盤點。讓我們在神面前，看見愛、情感、習慣與人生季節。</p>
+      <div class="verse">「你要保守你心，勝過保守一切，因為一生的果效，是由心發出。」</div>
+    </section>
+    <section class="card">
+      <h2 style="margin-top:0">準備好了嗎？</h2>
+      <p class="intro">找一個不被打擾的時間，按著真實狀況回答。沒有標準答案，也不需要證明自己。</p>
+      <div class="notice">🔒 <b>你的隱私</b><br>回答與歷史紀錄只保存在這支裝置的瀏覽器本機，不會主動上傳。</div>
+      <div class="feature-row">
+        <div class="feature"><b>16+</b>個反思題</div>
+        <div class="feature"><b>4</b>個生命面向</div>
+        <div class="feature"><b>本機</b>保存紀錄</div>
+      </div>
+      <button class="primary" style="width:100%;margin-top:17px" onclick="start()">開始這段旅程 →</button>
+      <button class="secondary" style="width:100%;margin-top:8px" onclick="historyPage()">查看過去紀錄</button>
+    </section>
+    <section id="quiz" class="hidden"><div class="card"><div id="sec"></div><div class="progress-wrap"><div class="progress-meta"><span id="progressText"></span><span>你的步調，慢慢來</span></div><div class="progress-track"><b id="bar"></b></div></div><div id="content"></div></div>
+<div class="actions"><button id="prev" class="secondary" onclick="prev()">上一題</button><button id="next" class="primary" onclick="next()">下一題</button></div></section>
+
+<section id="done" class="hidden">
+      <div class="card done-hero">
+        <div class="done-icon">✓</div>
+        <h2>謝謝你，完成了這次自我盤點。</h2>
+        <p class="intro">願這些真實的回答，成為你與神一起整理生命的起點。</p>
+        <div id="avg"></div>
+        <button class="primary" style="width:100%;margin-top:14px" onclick="save()">保存這次紀錄</button>
+        <button class="secondary" style="width:100%;margin-top:8px" onclick="home()">回到首頁</button>
+      </div>
+      <div class="card"><h3 style="color:var(--g)">你的回答</h3><div id="summary"></div></div>
+    </section>
+    <section id="hist" class="card hidden"><h2>過去紀錄</h2><div id="histList"></div><button class="secondary" style="width:100%;margin-top:10px" onclick="home()">返回首頁</button><button class="danger" style="width:100%;margin-top:8px" onclick="clearHistory()">刪除全部紀錄</button></section>
+</main>
+<script>
+const Q=[{"id": "1-1", "section": "第一部分：愛的關係與品格檢視", "intro": "愛是靈命塑造的真正考驗，而非聖經知識的多寡或宗教行為的繁複。請檢視你與最親近之人的關係，以此評估靈命成長的進展。", "type": "scale", "text": "最親近的人之回饋：認識我最深的人（如配偶、家人、摯友）會認同我正變得越來越有愛心、喜樂、平靜、耐心、恩慈與溫柔嗎？", "options": []}, {"id": "1-2", "section": "第一部分：愛的關係與品格檢視", "intro": "愛是靈命塑造的真正考驗，而非聖經知識的多寡或宗教行為的繁複。請檢視你與最親近之人的關係，以此評估靈命成長的進展。", "type": "scale", "text": "面對傷害的反應：當我被得罪、背叛、或遭受不公對待時，我能從情感上釋放苦毒，吸收傷害而不以牙還牙（例如不說酸話、不進行冷暴力或報復）嗎？", "options": []}, {"id": "1-3", "section": "第一部分：愛的關係與品格檢視", "intro": "愛是靈命塑造的真正考驗，而非聖經知識的多寡或宗教行為的繁複。請檢視你與最親近之人的關係，以此評估靈命成長的進展。", "type": "scale", "text": "對仇敵/不同立場者的愛：我能發自內心地為那些與我立場對立、討厭我、甚至傷害我的人祝福和禱告嗎？", "options": []}, {"id": "1-4", "section": "第一部分：愛的關係與品格檢視", "intro": "愛是靈命塑造的真正考驗，而非聖經知識的多寡或宗教行為的繁複。請檢視你與最親近之人的關係，以此評估靈命成長的進展。", "type": "textarea", "text": "試想你上一次情緒失控或與人發生衝突的場景，這反映了你內心深處有哪些「非基督樣式」的防衛機制或惡習需要被聖靈醫治？", "options": []}, {"id": "2-1", "section": "第二部分：情感基調與「情感住所」盤點", "intro": "我們每個人都扎根在某個預設的源頭裡，那就像是我們靈魂的情感住所。當你的心思意念放空時，它會自動漂向哪裡？", "type": "scale", "text": "日常情感基調：我目前的日常生活是否經常處於「忙碌、焦慮、壓力過大、慢性憤怒、或是感到與神疏遠」的狀態？", "options": []}, {"id": "2-2", "section": "第二部分：情感基調與「情感住所」盤點", "intro": "我們每個人都扎根在某個預設的源頭裡，那就像是我們靈魂的情感住所。當你的心思意念放空時，它會自動漂向哪裡？", "type": "scale", "text": "無引導時的心思定向：在日常的零碎空檔（如等紅綠燈、排隊買咖啡、睡前或醒來的瞬間），我的心思會自動陷入恐慮、焦躁和負面 rumination（反芻思考）中嗎？", "options": []}, {"id": "2-3", "section": "第二部分：情感基調與「情感住所」盤點", "intro": "我們每個人都扎根在某個預設的源頭裡，那就像是我們靈魂的情感住所。當你的心思意念放空時，它會自動漂向哪裡？", "type": "multi", "text": "情感避難所的選擇：當我感到疲憊、焦慮或受挫時，我最直覺尋求安慰、逃避或消遣的管道是什麼？", "options": ["手機與社群媒體無盡滑動", "影音串流平台（影集、影片）", "消費、購物或飲食享樂", "瘋狂工作或追求成就", "靜默在主面前，將重擔交託給神"]}, {"id": "2-4", "section": "第二部分：情感基調與「情感住所」盤點", "intro": "我們每個人都扎根在某個預設的源頭裡，那就像是我們靈魂的情感住所。當你的心思意念放空時，它會自動漂向哪裡？", "type": "textarea", "text": "如果將你大腦的「直接性注意力」比喻為指北針，你覺得你靈魂的指針最常指向哪個方向？你渴望如何 retrain（重新訓練）大腦，使其預設回到神的同在裡？", "options": []}, {"id": "3-1", "section": "第三部分：日常習慣與生活塑造檢視（Liturgy Audit）", "intro": "生活的一切都是靈命塑造。我們反覆做的事，都在無意識中塑造成我們的愛與渴望。", "type": "single", "text": "晨間的神聖儀式：我醒來睜開眼的第一件事，通常是拿起手機滑社群軟體/看通知，還是轉向神祈禱？", "options": ["手機", "轉向神", "其他"]}, {"id": "3-2", "section": "第三部分：日常習慣與生活塑造檢視（Liturgy Audit）", "intro": "生活的一切都是靈命塑造。我們反覆做的事，都在無意識中塑造成我們的愛與渴望。", "type": "text", "text": "如果選擇「其他」，請說明：", "options": []}, {"id": "3-3", "section": "第三部分：日常習慣與生活塑造檢視（Liturgy Audit）", "intro": "生活的一切都是靈命塑造。我們反覆做的事，都在無意識中塑造成我們的愛與渴望。", "type": "single", "text": "資訊來源的佔比：誠實檢視，我每週花在看政治新聞、社群同溫層、娛樂節目的時間，是否遠遠多於我浸泡在聖經真理中的時間？", "options": ["是", "否"]}, {"id": "3-4", "section": "第三部分：日常習慣與生活塑造檢視（Liturgy Audit）", "intro": "生活的一切都是靈命塑造。我們反覆做的事，都在無意識中塑造成我們的愛與渴望。", "type": "scale", "text": "金錢與故事檢視：我是否正活在世俗「累積財富、追求成功等於好生活」的故事中，以致金錢與慾望綑綁了我的心，使我難以慷慨給予、量入為出？", "options": []}, {"id": "3-5", "section": "第三部分：日常習慣與生活塑造檢視（Liturgy Audit）", "intro": "生活的一切都是靈命塑造。我們反覆做的事，都在無意識中塑造成我們的愛與渴望。", "type": "scale", "text": "同溫層與塑造力量：我是否能察覺到，我的政治黨派、社會階級、郵遞區號或網路朋友圈，正在塑造成我偏離天國愛與公義的樣式？", "options": []}, {"id": "3-6", "section": "第三部分：日常習慣與生活塑造檢視（Liturgy Audit）", "intro": "生活的一切都是靈命塑造。我們反覆做的事，都在無意識中塑造成我們的愛與渴望。", "type": "textarea", "text": "試寫下你日常一天的時間分配。有哪些「微小的日常儀式」正默默地讓你變得更少活力、更難給予愛和接受愛？", "options": []}, {"id": "4-1", "section": "第四部分：人生季節、限制與「減法」反思", "intro": "神只能祝福那些在自己實際所在之處的人，而非我們渴望或「應該」在的位置。", "type": "scale", "text": "誠實面對限制：我是否願意接納自己目前在情感、關係與精力上的限制，而非勉強自己過著不切實際的完美屬靈生活？", "options": []}, {"id": "4-2", "section": "第四部分：人生季節、限制與「減法」反思", "intro": "神只能祝福那些在自己實際所在之處的人，而非我們渴望或「應該」在的位置。", "type": "text", "text": "辨識當前季節：我目前處於人生什麼樣的季節？（如：家有幼兒、剛換工作的混亂期、關係的重創、或靈魂的黑夜）", "options": []}, {"id": "4-3", "section": "第四部分：人生季節、限制與「減法」反思", "intro": "神只能祝福那些在自己實際所在之處的人，而非我們渴望或「應該」在的位置。", "type": "textarea", "text": "修院的鐘聲：在目前的季節中，哪些突發的打斷（如孩子的哭鬧、工作的突發狀況）是我能轉化為「放下主權、操練捨己之愛」的修院鐘聲？", "options": []}, {"id": "4-4", "section": "第四部分：人生季節、限制與「減法」反思", "intro": "神只能祝福那些在自己實際所在之處的人，而非我們渴望或「應該」在的位置。", "type": "textarea", "text": "無情地剔除匆忙：為了在我的日程表中挪出空間與耶穌在一起，我最需要進行什麼「減法」？我願意對哪些不錯的事或SUBSCRIPTIONS（訂閱/義務）說「不」？", "options": []}, {"id": "4-5", "section": "第四部分：人生季節、限制與「減法」反思", "intro": "神只能祝福那些在自己實際所在之處的人，而非我們渴望或「應該」在的位置。", "type": "textarea", "text": "小組行動：這份問卷中，最讓你感到被光照或扎心的是哪一個部分？在未來的這一週內，你打算採取的「一個微小且充滿樂趣的改變習慣」是什麼？", "options": []}];let i=0,ans={},record={};
+const $=id=>document.getElementById(id);
+function esc(x){return String(x??"").replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]))}
+function show(id){["home","quiz","done","hist"].forEach(x=>$(x).classList.add("hidden"));$(id).classList.remove("hidden");window.scrollTo(0,0)}
+function start(){ans={};i=0;record={started:new Date().toISOString()};localStorage.removeItem("slm_draft");show("quiz");render()}
+function home(){show("home")}
+function set(k,v){ans[k]=v;localStorage.setItem("slm_draft",JSON.stringify({ans,i}))}
+function render(){
+ let q=Q[i],total=Q.length;
+ $("sec").innerHTML=`<div class="section-pill">第 ${q.id.split("-")[0]} 部分</div><div class="section-title">${esc(q.section)}</div><p class="section-intro">${esc(q.intro)}</p>`;
+ $("bar").style.width=((i+1)/total*100)+"%"; $("progressText").textContent=`第 ${i+1} / ${total} 題`;
+ $("prev").disabled=i===0;$("prev").style.opacity=i===0?".45":"1";$("next").textContent=i===total-1?"完成問卷":"下一題";
+ let h=`<div class="qnum">第 ${i+1} / ${total} 題</div><div class="q">${esc(q.text)}</div>`;
+ if(q.type==="scale")h+=`<div class="scale">${[1,2,3,4].map(n=>`<label class="choice"><input type="radio" name="s" value="${n}" ${ans[q.id]==n?"checked":""} onchange="set('${q.id}',${n})">${n}<br><small>${["","極少如此","偶爾如此","經常如此","幾乎總是如此"][n]}</small></label>`).join("")}</div>`;
+ if(q.type==="single")h+=`<div class="options">${q.options.map((x,n)=>`<label class="choice"><input type="radio" name="s" value="${n}" ${ans[q.id]===n?"checked":""} onchange="set('${q.id}',${n})">${esc(x)}</label>`).join("")}</div>`;
+ if(q.type==="multi")h+=`<div class="options">${q.options.map((x,n)=>`<label class="choice"><input type="checkbox" ${ (ans[q.id]||[]).includes(n)?"checked":""} onchange="multi('${q.id}',${n})">${esc(x)}</label>`).join("")}</div>`;
+ if(q.type==="text")h+=`<input class="text" value="${esc(ans[q.id]||"")}" placeholder="請輸入..." oninput="set('${q.id}',this.value)">`;
+ if(q.type==="textarea")h+=`<textarea placeholder="請寫下你的反思..." oninput="set('${q.id}',this.value)">${esc(ans[q.id]||"")}</textarea>`;
+ $("content").innerHTML=h;
+}
+function multi(k,n){let a=ans[k]||[];a=a.includes(n)?a.filter(x=>x!==n):[...a,n];set(k,a);render()}
+function next(){if(i<Q.length-1){i++;render()}else finish()}
+function prev(){if(i>0){i--;render()}}
+function finish(){record={...record,completed:new Date().toISOString(),ans};show("done");renderResult()}
+function renderResult(){
+ let s=Q.filter(q=>q.type==="scale").map(q=>Number(ans[q.id])).filter(Boolean),av=s.length?(s.reduce((a,b)=>a+b,0)/s.length).toFixed(1):"—";
+ $("avg").innerHTML=`<div class="intro">評分題平均值（僅供自我盤點參考）</div><div class="score-label">評分題平均值</div><div class="score">${av}</div><div class="score-note">僅供自我盤點參考，不代表靈命好壞。</div>`;
+ $("summary").innerHTML=Q.map((q,n)=>{let v=ans[q.id];if(v==null||v===""||(Array.isArray(v)&&!v.length))return "";if(q.type==="multi")v=v.map(x=>q.options[x]).join("、");return `<div class="summary-item"><b>${n+1}. ${esc(q.text)}</b><span>${esc(v)}</span></div>`}).join("")
+}
+function save(){let h=JSON.parse(localStorage.getItem("slm_history")||"[]");h.unshift(record);localStorage.setItem("slm_history",JSON.stringify(h.slice(0,30)));localStorage.removeItem("slm_draft");home()}
+function historyPage(){show("hist");let h=JSON.parse(localStorage.getItem("slm_history")||"[]");$("histList").innerHTML=h.length?h.map((r,n)=>`<div class="history"><div><b>第 ${h.length-n} 次</b><br><small>${new Date(r.completed).toLocaleString("zh-TW")}</small></div><button class="secondary" onclick="view(${n})">查看</button></div>`).join(""):"<p>目前沒有紀錄。</p>"}
+function view(n){let h=JSON.parse(localStorage.getItem("slm_history")||"[]");ans=h[n].ans||{};record=h[n];show("done");renderResult()}
+function clearHistory(){if(confirm("確定刪除全部紀錄？")){localStorage.removeItem("slm_history");historyPage()}}
+</script>
+<script>
+let deferredInstallPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault(); deferredInstallPrompt=e;
+  const c=document.getElementById('installCard'); if(c)c.classList.remove('hidden');
+});
+document.addEventListener('click',async e=>{
+  if(e.target && e.target.id==='installBtn'){
+    if(deferredInstallPrompt){
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt=null;
+      document.getElementById('installCard').classList.add('hidden');
+    }else{
+      document.getElementById('installNote').textContent='iPhone：請用 Safari 開啟，按「分享」→「加入主畫面」。Android：Chrome 通常會顯示「安裝 App」或「加到主畫面」。';
+    }
+  }
+});
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
+</script>
+</body></html>
